@@ -16,6 +16,7 @@ import { HomeContent } from "./components/HomeContent";
 import { DetectionInboxContent } from "./components/DetectionInboxContent";
 import { EvidenceBoardContent } from "./components/EvidenceBoardContent";
 import { SearchContent } from "./components/SearchContent";
+import { OutputsContent } from "./components/OutputsContent";
 import { SubjectAuditTrailContent, InvestigationAuditTrailContent } from "./components/AuditTrailContent";
 import CoPilot from "../imports/CoPilot";
 import type { CopilotTab } from "../imports/CoPilot";
@@ -76,6 +77,7 @@ export default function App() {
   const [transactionsLoaded, setTransactionsLoaded] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const {
     mergeEvents,
@@ -157,7 +159,7 @@ export default function App() {
       case "subjectRelationships":
         return <RelationshipsContent subject={activeSubject} onOpenSubject={handleOpenSubject} onViewChange={handleViewChange} />;
       case "outputs":
-        return renderPlaceholder("Outputs", `5 outputs for ${activeSubject?.name}`);
+        return <OutputsContent subject={activeSubject} onOpenInvestigation={handleOpenInvestigation} />;
       case "subjectContent":
         return renderPlaceholder("Content", `Document repository for ${activeSubject?.name}`);
       case "disclosureHistory":
@@ -193,16 +195,33 @@ export default function App() {
 
   return (
     <div className="h-screen flex bg-[#f5f7fa] overflow-hidden">
-      <div className="shrink-0">
+      {/* Mobile sidebar overlay */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 bg-black/40 z-40 md:hidden" onClick={() => setSidebarOpen(false)} />
+      )}
+      <div className={`shrink-0 hidden md:block`}>
         <SimpleSidebar
           activeView={activeView}
-          onViewChange={handleViewChange}
+          onViewChange={(v) => { handleViewChange(v); setSidebarOpen(false); }}
           activeInvestigation={activeInvestigation}
           activeSubject={activeSubject}
-          onBackToQueue={handleBackToQueue}
-          onBackToSubject={handleBackToSubject}
+          onBackToQueue={() => { handleBackToQueue(); setSidebarOpen(false); }}
+          onBackToSubject={() => { handleBackToSubject(); setSidebarOpen(false); }}
           onOpenInvestigation={handleOpenInvestigation}
           onNotificationsOpen={() => setNotificationsOpen(true)}
+        />
+      </div>
+      {/* Mobile sidebar drawer */}
+      <div className={`fixed inset-y-0 left-0 z-50 transform transition-transform duration-200 md:hidden ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
+        <SimpleSidebar
+          activeView={activeView}
+          onViewChange={(v) => { handleViewChange(v); setSidebarOpen(false); }}
+          activeInvestigation={activeInvestigation}
+          activeSubject={activeSubject}
+          onBackToQueue={() => { handleBackToQueue(); setSidebarOpen(false); }}
+          onBackToSubject={() => { handleBackToSubject(); setSidebarOpen(false); }}
+          onOpenInvestigation={handleOpenInvestigation}
+          onNotificationsOpen={() => { setNotificationsOpen(true); setSidebarOpen(false); }}
         />
       </div>
 
@@ -215,6 +234,7 @@ export default function App() {
             activeSubject={activeSubject}
             onBackToQueue={handleBackToQueue}
             onBackToSubject={handleBackToSubject}
+            onToggleSidebar={() => setSidebarOpen(o => !o)}
           />
         </div>
 

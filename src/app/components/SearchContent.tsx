@@ -233,7 +233,7 @@ function MoreDotsIcon() {
 
 function HoverActions({ actions }: { actions: { label: string; primary?: boolean; gradient?: boolean; onClick?: () => void }[] }) {
   return (
-    <div className="flex items-center gap-[6px] opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0">
+    <div className="hidden md:flex items-center gap-[6px] opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0">
       {actions.map(a => (
         <button
           key={a.label}
@@ -369,7 +369,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
           { label: "Open", primary: true, onClick: () => onOpenSubject({ id: s.id, name: s.name }) },
           { label: "Ask Agent ✦", gradient: true },
         ]} />
-        <div className="text-[#d1d5db] group-hover:hidden shrink-0"><MoreDotsIcon /></div>
+        <div className="text-[#d1d5db] md:group-hover:hidden shrink-0"><MoreDotsIcon /></div>
       </div>
     );
   };
@@ -405,7 +405,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
           { label: "View Narrative", onClick: () => onOpenInvestigation({ id: inv.id, name: inv.id, subject: inv.subject }, "narrative") },
           { label: "Ask Agent ✦", gradient: true },
         ]} />
-        <div className="text-[#d1d5db] group-hover:hidden shrink-0"><MoreDotsIcon /></div>
+        <div className="text-[#d1d5db] md:group-hover:hidden shrink-0"><MoreDotsIcon /></div>
       </div>
     );
   };
@@ -436,7 +436,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
           { label: "Pin to Narrative" },
           { label: "Flag" },
         ]} />
-        <div className="text-[#d1d5db] group-hover:hidden shrink-0"><MoreDotsIcon /></div>
+        <div className="text-[#d1d5db] md:group-hover:hidden shrink-0"><MoreDotsIcon /></div>
       </div>
     );
   };
@@ -466,7 +466,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
           { label: "Open", primary: true },
           { label: "Flag" },
         ]} />
-        <div className="text-[#d1d5db] group-hover:hidden shrink-0"><MoreDotsIcon /></div>
+        <div className="text-[#d1d5db] md:group-hover:hidden shrink-0"><MoreDotsIcon /></div>
       </div>
     );
   };
@@ -482,7 +482,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
 
   return (
     <div className="bg-white h-full overflow-y-auto">
-      <div className="max-w-[680px] mx-auto px-[24px] pt-[80px] pb-[64px]">
+      <div className="max-w-[680px] mx-auto px-[16px] md:px-[24px] pt-[40px] md:pt-[80px] pb-[64px]">
 
         {/* Agent whisper line */}
         <div className="flex justify-center mb-[16px]">
@@ -503,7 +503,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
 
         {/* Briefing expansion */}
         {briefingOpen && (
-          <div className="mb-[20px] grid grid-cols-4 gap-[10px]">
+          <div className="mb-[20px] grid grid-cols-2 md:grid-cols-4 gap-[10px]">
             {briefingCards.map(card => (
               <button
                 key={card.id}
@@ -535,7 +535,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             placeholder="Search subjects, investigations, detections..."
-            className={`w-full h-[56px] pl-[50px] pr-[72px] rounded-[12px] font-['Inter',sans-serif] text-[16px] text-[#25282e] placeholder:text-[#b0b7c3] focus:outline-none transition-all ${
+            className={`w-full h-[48px] md:h-[56px] pl-[44px] md:pl-[50px] pr-[60px] md:pr-[72px] rounded-[10px] md:rounded-[12px] font-['Inter',sans-serif] text-[15px] md:text-[16px] text-[#25282e] placeholder:text-[#b0b7c3] focus:outline-none transition-all ${
               focused
                 ? "bg-white border-[2px] border-[#0074e8] shadow-[0_0_0_3px_rgba(0,116,232,0.1)]"
                 : "bg-[#f5f7fa] border-[2px] border-transparent shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
@@ -547,7 +547,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
 
           {/* ── Dropdown Results Panel ──────────────────────────────────── */}
           {q && (
-            <div className="absolute left-0 right-0 top-[calc(100%+6px)] bg-white rounded-[12px] border border-[#e7ecf1] shadow-[0_8px_30px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] z-50 overflow-hidden max-h-[480px] overflow-y-auto">
+            <div className="absolute left-0 right-0 top-[calc(100%+6px)] bg-white rounded-[12px] border border-[#e7ecf1] shadow-[0_8px_30px_rgba(0,0,0,0.08),0_1px_3px_rgba(0,0,0,0.04)] z-50 overflow-hidden max-h-[60vh] md:max-h-[480px] overflow-y-auto">
               {hasResults ? (
                 <>
                   {(() => { flatPos = 0; return null; })()}
@@ -615,7 +615,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
         {!q && (
           <div className="mt-[20px] space-y-[14px]">
             {/* Recent chips */}
-            <div className="flex items-center gap-[8px]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-[8px]">
               <span className="font-['Inter',sans-serif] text-[11px] text-[#9ca3af] uppercase tracking-[0.5px] font-semibold shrink-0">Recent</span>
               <div className="flex items-center gap-[6px] flex-wrap">
                 {recentChips.map(c => (
@@ -632,7 +632,7 @@ export function SearchContent({ onOpenSubject, onOpenInvestigation }: SearchCont
             </div>
 
             {/* Saved search chips */}
-            <div className="flex items-center gap-[8px]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-[8px]">
               <span className="font-['Inter',sans-serif] text-[11px] text-[#9ca3af] uppercase tracking-[0.5px] font-semibold shrink-0">Saved</span>
               <div className="flex items-center gap-[6px] flex-wrap">
                 {savedSearches.map(s => (

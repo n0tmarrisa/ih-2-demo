@@ -27,6 +27,7 @@ interface SimpleHeaderProps {
   activeSubject: ActiveSubject | null;
   onBackToQueue: () => void;
   onBackToSubject?: () => void;
+  onToggleSidebar?: () => void;
 }
 
 const subjectViewTabs: { key: SubjectView; label: string; badge?: number }[] = [
@@ -108,7 +109,7 @@ function getBreadcrumbs(
   return [{ label: viewLabels[activeView] || activeView }];
 }
 
-export function SimpleHeader({ activeView, onViewChange, activeInvestigation, activeSubject, onBackToQueue, onBackToSubject }: SimpleHeaderProps) {
+export function SimpleHeader({ activeView, onViewChange, activeInvestigation, activeSubject, onBackToQueue, onBackToSubject, onToggleSidebar }: SimpleHeaderProps) {
   const breadcrumbs = getBreadcrumbs(activeView, activeInvestigation, activeSubject, onViewChange, onBackToQueue, onBackToSubject);
   const isInsideInvestigation = activeInvestigation !== null;
   const isInsideSubject = activeSubject !== null && isSubjectView(activeView);
@@ -117,9 +118,18 @@ export function SimpleHeader({ activeView, onViewChange, activeInvestigation, ac
   return (
     <div className="bg-white w-full border-b border-[#e5e7eb]">
       {/* Top bar */}
-      <div className="h-[56px] flex items-center px-[24px]">
+      <div className="h-[56px] flex items-center px-[16px] md:px-[24px]">
         {/* Left side with back button, menu icon and breadcrumbs */}
         <div className="flex items-center gap-[12px] flex-1 min-w-0">
+          {/* Mobile hamburger */}
+          <button
+            onClick={onToggleSidebar}
+            className="flex items-center justify-center size-[36px] rounded-[6px] hover:bg-[#f0f4f8] transition-colors cursor-pointer md:hidden shrink-0"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke="#25282e" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </button>
           {/* Back to Queue button */}
           {showBackToQueue && (
             <button
@@ -219,7 +229,7 @@ export function SimpleHeader({ activeView, onViewChange, activeInvestigation, ac
 
       {/* Subject-level tab bar */}
       {isInsideSubject && (
-        <div className="flex items-end px-[24px] border-t border-[#e7ecf1]">
+        <div className="flex items-end px-[16px] md:px-[24px] border-t border-[#e7ecf1] overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {subjectViewTabs.map((tab) => {
             const isActive = activeView === tab.key;
             return (

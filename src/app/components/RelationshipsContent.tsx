@@ -270,7 +270,7 @@ function SubjectRelationships({ subject, onOpenSubject }: { subject?: { id: stri
   return (
     <div className="bg-white flex-1 flex flex-col overflow-hidden">
       {/* Title bar */}
-      <div className="px-[24px] py-[12px] bg-white z-10 shrink-0 flex items-center gap-[10px]">
+      <div className="px-[16px] md:px-[24px] py-[12px] bg-white z-10 shrink-0 flex items-center gap-[10px]">
         <p className="font-['Inter',sans-serif] font-semibold text-[18px] text-[#25282e] leading-[22px]">Relationships</p>
         <span className="font-['Inter',sans-serif] text-[13px] font-medium text-[#9ca3af] bg-[#f0f4f8] rounded-[10px] px-[8px] py-[2px]">{subjectRows.length}</span>
       </div>
@@ -278,7 +278,7 @@ function SubjectRelationships({ subject, onOpenSubject }: { subject?: { id: stri
 
       <div className="flex-1 overflow-auto">
         {/* Search */}
-        <div className="px-[24px] pt-[20px] pb-[16px]">
+        <div className="px-[16px] md:px-[24px] pt-[16px] md:pt-[20px] pb-[16px]">
           <div className="relative max-w-[400px]">
             <svg className="absolute left-[12px] top-1/2 -translate-y-1/2 size-[15px] text-[#9ca3af]" fill="none" viewBox="0 0 18 18">
               <path d="M7.5 1.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 1a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm4.65 9.15 4.35 4.35-.7.7-4.35-4.35.7-.7Z" fill="currentColor" />
@@ -294,7 +294,7 @@ function SubjectRelationships({ subject, onOpenSubject }: { subject?: { id: stri
         </div>
 
         {/* Table */}
-        <div className="px-[24px] pb-[24px]">
+        <div className="px-[16px] md:px-[24px] pb-[24px]">
           <div className="w-full overflow-x-auto rounded-[8px] border border-[#e7ecf1]">
             <table className="w-full min-w-[900px]">
               <thead>
@@ -419,14 +419,14 @@ function InvestigationRelationships({ investigation, onOpenSubject, onViewChange
   return (
     <div className="bg-white flex-1 flex flex-col overflow-hidden">
       {/* Title bar */}
-      <div className="px-[24px] py-[12px] bg-white z-10 shrink-0 flex items-center gap-[10px]">
+      <div className="px-[16px] md:px-[24px] py-[12px] bg-white z-10 shrink-0 flex items-center gap-[10px]">
         <p className="font-['Inter',sans-serif] font-semibold text-[18px] text-[#25282e] leading-[22px]">Investigation Relationships</p>
         <span className="font-['Inter',sans-serif] text-[13px] font-medium text-[#9ca3af] bg-[#f0f4f8] rounded-[10px] px-[8px] py-[2px]">{investigationEntities.length}</span>
       </div>
       <div className="bg-[#e7ecf1] h-px w-full shrink-0" />
 
       <div className="flex-1 overflow-auto">
-        <div className="max-w-[960px] mx-auto px-[24px] pt-[20px] pb-[40px]">
+        <div className="max-w-[960px] mx-auto px-[16px] md:px-[24px] pt-[16px] md:pt-[20px] pb-[40px]">
           {/* Summary line */}
           <p className="font-['Inter',sans-serif] text-[14px] text-[#656c78] mb-[20px]">
             {investigationEntities.length} entities connected to this investigation · <span className="text-[#dc2626] font-medium">{highRisk} high risk</span> · <span className="text-[#ea580c] font-medium">{watchlist} on watchlist</span>
@@ -498,14 +498,14 @@ function EntityCard({ entity, onOpenSubject }: { entity: InvestigationEntity; on
       </p>
 
       {/* Key metrics */}
-      <div className="flex items-center gap-[20px]">
+      <div className="flex flex-wrap items-center gap-x-[20px] gap-y-[6px]">
         <MetricPair label="Exposure" value={entity.exposure} />
         <MetricPair label="Country" value={entity.country} />
         <MetricPair label="Last activity" value={entity.lastActivity} />
       </div>
 
       {/* Hover actions */}
-      <div className="flex items-center gap-[8px] mt-[14px] opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+      <div className="flex items-center gap-[8px] mt-[14px] md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-150 flex-wrap">
         <button
           onClick={() => onOpenSubject?.({ id: entity.id, name: entity.name })}
           className="px-[12px] py-[5px] rounded-[6px] bg-[#0074e8] text-white font-['Inter',sans-serif] text-[12px] font-medium hover:bg-[#005ac2] transition-colors cursor-pointer"
